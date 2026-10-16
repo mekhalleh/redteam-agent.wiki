@@ -18,15 +18,22 @@ skill `precommit`). **Bus** Claude↔Kimi (`.mcp.json`). **Type** d'engagement
 `workspaces/` git-ignoré. Enregistré comme 5ᵉ dépôt orchestré par jarvis. Wiki
 bilingue.
 
-## Stage 1 — Transfert de connaissance (le contrat, pour de vrai)
+## Stage 1 — Transfert de connaissance ✅ (fait)
 
-- **1a (côté htb-autopwn) :** un générateur qui émet `handbook/kb-export.json` —
-  un enregistrement référencé frameworks par item du handbook (id, titre,
-  catégorie, références frameworks, tags de contexte, provenance avec
-  `content_sha256`), **sans payload brut** (clean-room). Voir `docs/kb-contract.md`.
-- **1b (côté redteam-agent) :** `sync/pull.py` — récupère et valide l'export dans
-  `kb/` (content-addressed, idempotent, rejette tout ce qui ressemble à un
-  payload ou un secret).
+- **1a (côté htb-autopwn) — fait :** `tools/kb_export.py` émet
+  `handbook/kb-export.json` — un enregistrement référencé frameworks par item du
+  handbook (id, titre bilingue, catégorie, références frameworks, tags de
+  contexte, provenance avec `content_sha256`), **sans payload brut** (clean-room).
+  Branché comme une étape tardive de la phase 2 de `consolidate.sh` (après
+  `handbook_build`, dont il lit la sortie). 182 enregistrements. Voir
+  `docs/kb-contract.md`.
+- **1b (côté redteam-agent) — fait :** `sync/pull.py` récupère l'export (via
+  `--from`, `$HTB_KB_EXPORT_URL` ou le clone voisin) et le valide contre le schéma
+  `kb-export/1` et la règle clean-room — il refuse toute clé interdite, motif de
+  secret ou long bloc base64/hex — puis l'écrit de façon déterministe dans
+  `kb/kb-export.json` + `kb/SOURCE.json`. Content-addressed et idempotent (un
+  export inchangé ne touche pas le dépôt) ; `--check` garde contre l'obsolescence.
+  Lecture seule vis-à-vis de la source.
 
 ## Stage 2 — Boucle d'orchestration (squelette, sans offensive réelle)
 

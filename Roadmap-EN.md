@@ -17,15 +17,21 @@ the `precommit` skill). Claude↔Kimi **bus** (`.mcp.json`). Engagement **type**
 git-ignored `workspaces/`. Registered as the 5th jarvis-orchestrated repository.
 Bilingual wiki.
 
-## Stage 1 — Knowledge transfer (the contract, for real)
+## Stage 1 — Knowledge transfer ✅ (done)
 
-- **1a (htb-autopwn side):** a generator that emits `handbook/kb-export.json` —
-  one framework-referenced record per handbook item (id, title, category,
-  framework references, context tags, provenance with `content_sha256`), **no raw
-  payloads** (clean-room). See `docs/kb-contract.md`.
-- **1b (redteam-agent side):** `sync/pull.py` — fetch and validate the export
-  into `kb/` (content-addressed, idempotent, rejects anything payload- or
-  secret-looking).
+- **1a (htb-autopwn side) — done:** `tools/kb_export.py` emits
+  `handbook/kb-export.json` — one framework-referenced record per handbook item
+  (id, bilingual title, category, framework references, context tags, provenance
+  with `content_sha256`), **no raw payloads** (clean-room). Wired as a late
+  `consolidate.sh` phase-2 step (runs after `handbook_build`, which it reads).
+  182 records. See `docs/kb-contract.md`.
+- **1b (redteam-agent side) — done:** `sync/pull.py` fetches the export (via
+  `--from`, `$HTB_KB_EXPORT_URL` or the sibling clone) and validates it against
+  the `kb-export/1` schema and the clean-room rule — it refuses any forbidden
+  key, secret pattern or long base64/hex blob — then writes it deterministically
+  to `kb/kb-export.json` + `kb/SOURCE.json`. Content-addressed and idempotent (an
+  unchanged export is a git no-op); `--check` gates staleness. Read-only toward
+  the source.
 
 ## Stage 2 — Orchestration loop (skeleton, no real offense)
 

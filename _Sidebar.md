@@ -9,6 +9,7 @@
 - [Sécurité](Security-FR)
 - [Dépannage](Troubleshooting-FR)
 - [Reconstruction depuis zéro](Rebuild-FR)
+- [Feuille de route](Roadmap-FR)
 
 ### 🇬🇧 English
 - [Overview](Overview-EN)
@@ -19,3 +20,4 @@
 - [Security](Security-EN)
 - [Troubleshooting](Troubleshooting-EN)
 - [Rebuild from scratch](Rebuild-EN)
+- [Roadmap](Roadmap-EN)

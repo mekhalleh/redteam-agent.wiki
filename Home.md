@@ -22,6 +22,7 @@ engagement data stays in the git-ignored `workspaces/`.
 - [Security](Security-EN) · [FR](Security-FR)
 - [Troubleshooting](Troubleshooting-EN) · [FR](Troubleshooting-FR)
 - [Rebuild from scratch](Rebuild-EN) · [FR](Rebuild-FR)
+- [Roadmap](Roadmap-EN) · [FR](Roadmap-FR)
 
 ## Français
 
@@ -33,3 +34,4 @@ engagement data stays in the git-ignored `workspaces/`.
 - [Sécurité](Security-FR) · [EN](Security-EN)
 - [Dépannage](Troubleshooting-FR) · [EN](Troubleshooting-EN)
 - [Reconstruction depuis zéro](Rebuild-FR) · [EN](Rebuild-EN)
+- [Feuille de route](Roadmap-FR) · [EN](Roadmap-EN)

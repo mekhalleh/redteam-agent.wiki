@@ -33,27 +33,42 @@ Bilingual wiki.
   unchanged export is a git no-op); `--check` gates staleness. Read-only toward
   the source.
 
-## Stage 2 — Orchestration loop (skeleton, no real offense)
+## Stage 2 — Orchestration loop ✅ (done)
 
-`engine/` reads `workspaces/<name>/scope.md`, enforces the **type / mode /
-authorization gate**, chains the phase agents (recon → …) with human-in-the-loop
-checkpoints, and logs. No offensive execution yet.
+`engine/run.py` reads the git-ignored `workspaces/<name>/scope.md`, enforces the
+**type / mode / authorization gate** (authorization mandatory in every mode; a
+`scoped` engagement needs its RoE; any `<placeholder>` fails — stop and ask),
+lays out the ordered phase chain (`recon → web → access → privesc → post-exploit`,
+or `challenge`) with the KB categories each phase draws from the synced
+`kb/kb-export.json`, and advances **one human-in-the-loop checkpoint at a time**
+with per-engagement logging. Commands: `init` / `gate` / `plan` / `advance` /
+`status`. **No offensive execution** (that is Stage 5).
 
-## Stage 3 — Validation harness (regression)
+## Stage 3 — Validation harness (regression) ✅ (done)
 
-`validation/` replays a documented vector of a given knowledge version against an
-**authorized** target (own lab / HTB) and checks it still reproduces.
+`validation/check.py` is a **knowledge-regression** harness: a documented
+*vector* records the KB records a validated path relied on (by id +
+`content_sha256`) and the knowledge version; the harness re-checks each vector
+against the synced `kb/kb-export.json` and reports **PASS** (present, unchanged),
+**DRIFTED** (present, digest moved → re-validate) or **MISSING** (gone →
+regression, non-zero exit). It checks the transferred knowledge, not a live
+target — **nothing is executed**; vectors are references only, no payload. Live
+replay of a vector on an authorized target is Stage 5.
 
-## Stage 4 — Privateer feed
+## Stage 4 — Privateer feed (parked)
 
-`sync/push_privateer.py` maps `kb/` records to Privateer's `kb_*` schema **through
-Privateer's own ingestion path** (never a direct DB write), provenance preserved,
-human-reviewed. Blocked until Privateer's Stage-10 ingestion is ready.
+`sync/push_privateer.py` will map `kb/` records to Privateer's `kb_*` schema
+**through Privateer's own ingestion path** (never a direct DB write), provenance
+preserved, human-reviewed. **Deliberately not started** — it waits on Privateer's
+Stage-10 ingestion, and Privateer is out of scope for now (operator decision,
+2026-10-16).
 
 ## Stage 5 — Live engine (authorized engagements)
 
 Wire the phase agents + rig execution + OPSEC + audit into real **authorized**
-runs, human-in-the-loop throughout. The largest and most sensitive stage.
+runs, human-in-the-loop throughout. The largest and most sensitive stage — it is
+not a desk build: it belongs to real authorized engagements, not this
+foundation work.
 
 ## Guardrails (all stages)
 

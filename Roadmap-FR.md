@@ -35,29 +35,44 @@ bilingue.
   export inchangé ne touche pas le dépôt) ; `--check` garde contre l'obsolescence.
   Lecture seule vis-à-vis de la source.
 
-## Stage 2 — Boucle d'orchestration (squelette, sans offensive réelle)
+## Stage 2 — Boucle d'orchestration ✅ (fait)
 
-`engine/` lit `workspaces/<name>/scope.md`, applique le **gate type / mode /
-autorisation**, enchaîne les agents de phase (recon → …) avec des points de
-contrôle human-in-the-loop, et journalise. Pas d'exécution offensive encore.
+`engine/run.py` lit le `workspaces/<name>/scope.md` git-ignoré, applique le
+**gate type / mode / autorisation** (autorisation obligatoire en tout mode ; un
+engagement `scoped` exige son RoE ; tout `<placeholder>` échoue — stop and ask),
+déroule la chaîne de phases ordonnée (`recon → web → access → privesc →
+post-exploit`, ou `challenge`) avec les catégories KB que chaque phase tire du
+`kb/kb-export.json` synchronisé, et avance **un point de contrôle
+human-in-the-loop à la fois** avec un journal par engagement. Commandes : `init`
+/ `gate` / `plan` / `advance` / `status`. **Aucune exécution offensive** (c'est
+le Stage 5).
 
-## Stage 3 — Harness de validation (régression)
+## Stage 3 — Harness de validation (régression) ✅ (fait)
 
-`validation/` rejoue un vecteur documenté d'une version de KB donnée sur une
-cible **autorisée** (ton lab / HTB) et vérifie qu'il se reproduit.
+`validation/check.py` est un harnais de **régression de connaissance** : un
+*vecteur* documenté note les records KB dont dépendait un chemin validé (par id +
+`content_sha256`) et la version de connaissance ; le harnais re-vérifie chaque
+vecteur contre le `kb/kb-export.json` synchronisé et rapporte **PASS** (présent,
+inchangé), **DRIFTED** (présent, digest modifié → revalider) ou **MISSING**
+(disparu → régression, sortie non nulle). Il vérifie la connaissance transférée,
+pas une cible live — **rien n'est exécuté** ; les vecteurs sont des références
+seules, sans payload. Le rejeu d'un vecteur sur une cible autorisée est le
+Stage 5.
 
-## Stage 4 — Feed Privateer
+## Stage 4 — Feed Privateer (en pause)
 
-`sync/push_privateer.py` mappe les enregistrements `kb/` vers le schéma `kb_*` de
-Privateer **via l'ingestion propre de Privateer** (jamais d'écriture DB directe),
-provenance préservée, relu. Bloqué tant que l'ingestion Stage-10 de Privateer
-n'est pas prête.
+`sync/push_privateer.py` mappera les enregistrements `kb/` vers le schéma `kb_*`
+de Privateer **via l'ingestion propre de Privateer** (jamais d'écriture DB
+directe), provenance préservée, relu. **Volontairement non démarré** — il attend
+l'ingestion Stage-10 de Privateer, et Privateer est hors périmètre pour l'instant
+(décision opérateur, 2026-10-16).
 
 ## Stage 5 — Moteur live (engagements autorisés)
 
 Câbler les agents de phase + l'exécution (rig) + OPSEC + audit sur des runs
 réels **autorisés**, human-in-the-loop de bout en bout. L'étape la plus grosse et
-la plus sensible.
+la plus sensible — ce n'est pas un travail de bureau : elle relève d'engagements
+réels autorisés, pas de cette phase de fondation.
 
 ## Garde-fous (toutes étapes)
 
